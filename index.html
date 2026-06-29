@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trattoria Bella Roma – Lyon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-user-select: none;
+    }
+
+    :root {
+      --creme:   #FAF7F2;
+      --rouge:   #C0392B;
+      --olive:   #4A5240;
+      --or:      #D4A853;
+      --sombre:  #1C1A17;
+      --gris:    #6B6560;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--creme);
+      color: var(--sombre);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212,168,83,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--rouge);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sombre);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--rouge); }
+
+    .nav-cta {
+      background: var(--rouge);
+      color: white !important;
+      padding: 0.55rem 1.3rem;
+      border-radius: 2px;
+    }
+
+    .nav-cta:hover { background: #a93226; color: white !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--olive) 0%, #2d3326 100%);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-eyebrow {
+      position: relative;
+      z-index: 1;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--or);
+    }
+
+    .hero-quote {
+      position: relative;
+      z-index: 1;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.15;
+      color: var(--sombre);
+      max-width: 600px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-quote em {
+      color: var(--rouge);
+      font-style: italic;
+    }
+
+    .hero-translation {
+      position: relative;
+      z-index: 1;
+      font-size: 0.9rem;
+      color: var(--gris);
+      font-style: italic;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--rouge);
+      color: white;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: #a93226; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--sombre);
+      padding: 0.9rem 2rem;
+      border: 1.5px solid var(--sombre);
+      border-radius: 2px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--sombre);
+      color: var(--creme);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      right: 6%;
+      z-index: 1;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge span {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-style: italic;
+      color: var(--or);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ── SECTION COMMUNE ── */
+    section { padding: 6rem 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.2;
+      color: var(--sombre);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-sub {
+      color: var(--gris);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+    /* ── SPECIALITES ── */
+    .specialites { background: white; }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .spec-card {
+      border: 1px solid rgba(212,168,83,0.2);
+      padding: 2rem;
+      border-radius: 4px;
+      position: relative;
+      transition: box-shadow 0.2s;
+    }
+
+    .spec-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.07); }
+
+    .spec-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .spec-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--sombre);
+    }
+
+    .spec-card p {
+      font-size: 0.9rem;
+      color: var(--gris);
+      line-height: 1.6;
+    }
+
+  .spec-price {
+  display: block;
+  margin-top: 0.8rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #C0392B;
+}
+
+
+    /* ── AMBIANCE ── */
+    .ambiance {
+      background: var(--sombre);
+      color: var(--creme);
+    }
+
+    .ambiance .section-title { color: var(--creme); }
+
+    .ambiance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .ambiance-text p {
+      color: rgba(250,247,242,0.7);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .ambiance-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .stat {
+      border-left: 2px solid var(--or);
+      padding-left: 1.2rem;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--or);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(250,247,242,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── MENU APERCU ── */
+    .menu-apercu { background: var(--creme); }
+
+.menu-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.menu-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+
+    .tab-btn {
+      padding: 0.8rem 1.8rem;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gris);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tab-btn.active {
+      color: var(--rouge);
+      border-bottom-color: var(--rouge);
+    }
+
+    .menu-items {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      gap: 1rem;
+    }
+
+    .menu-item-info h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .menu-item-info p {
+      font-size: 0.82rem;
+      color: var(--gris);
+    }
+
+    .menu-item-price {
+      font-weight: 500;
+      color: var(--rouge);
+      white-space: nowrap;
+    }
+
+    /* ── RESERVATION ── */
+    .reservation {
+      background: var(--rouge);
+      color: white;
+      text-align: center;
+    }
+
+    .reservation .section-label { color: rgba(255,255,255,0.6); }
+    .reservation .section-title { color: white; }
+
+    .reservation p {
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    .resa-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .resa-form input, .resa-form select {
+      padding: 0.9rem 1.2rem;
+      border: none;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      backdrop-filter: blur(4px);
+      outline: none;
+      transition: background 0.2s;
+    }
+
+    .resa-form input::placeholder { color: rgba(255,255,255,0.6); }
+    .resa-form select option { color: var(--sombre); background: white; }
+    .resa-form input:focus, .resa-form select:focus {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--rouge);
+      padding: 0.9rem 2.5rem;
+      border: none;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+    /* ── INFOS ── */
+    .infos { background: white; }
+
+    .infos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .info-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--sombre);
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--or);
+      display: inline-block;
+    }
+
+    .info-block p, .info-block li {
+      font-size: 0.9rem;
+      color: var(--gris);
+      line-height: 1.9;
+      list-style: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--sombre);
+      color: rgba(250,247,242,0.5);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    footer strong {
+      color: var(--or);
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero::before { width: 100%; clip-path: none; opacity: 0.08; }
+      .ambiance-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .menu-items { grid-template-columns: 1fr; }
+      .resa-form { grid-template-columns: 1fr; }
+      .hero-badge { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Trattoria Bella Roma</div>
+    <ul class="nav-links">
+      <li><a href="#specialites">Spécialités</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#infos">Infos</a></li>
+      <li><a href="#reservation" class="nav-cta">Réserver</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Depuis 1987 · Lyon, France</p>
+    <h1 class="hero-quote">
+      "La vita è troppo breve<br>per mangiare <em>male.</em>"
+    </h1>
+    <p class="hero-translation">La vie est trop courte pour mal manger.</p>
+    <div class="hero-actions">
+      <a href="#reservation" class="btn-primary">Réserver une table</a>
+      <a href="#menu" class="btn-secondary">Voir le menu</a>
+    </div>
+    <div class="hero-badge">
+      <span>★ 4.9</span>
+      +800 avis<br>Google
+    </div>
+  </section>
+
+  <!-- SPECIALITES -->
+  <section class="specialites" id="specialites">
+    <p class="section-label">Nos incontournables</p>
+    <h2 class="section-title">Fait maison, chaque jour</h2>
+    <p class="section-sub">Nos recettes viennent directement de Rome. Pâtes fraîches, sauces mijotées, produits importés d'Italie chaque semaine.</p>
+
+    <div class="spec-grid">
+      <div class="spec-card">
+          <img src="IMG_5777.jpeg" alt="Pâtes fraîches maison"
+       style="width:100%; height:160px; object-fit:cover; 
+              border-radius:4px; margin-bottom:1rem;" />
+        <span class="spec-price">À partir de 14€</span>
+        <h3>Pâtes fraîches maison</h3>
+        <p>Tagliatelles, pappardelles, rigatoni — façonnées chaque matin par notre chef romain.</p>
+      </div>
+   <div class="spec-card">
+  <!-- 1. Image EN PREMIER -->
+  <img src="IMG_5774.jpeg" alt="Pizza au feu de bois"
+       style="width:100%; height:160px; object-fit:cover; 
+              border-radius:4px; margin-bottom:1rem;" />
+  
+  <!-- 2. Ensuite le prix -->
+  <span class="spec-price">À partir de 13€</span>
+  
+  <!-- 3. Ensuite le titre -->
+  <h3>Pizza au feu de bois</h3>
+  
+  <!-- 4. Ensuite le texte -->
+  <p>Four napolitain à 400°C...</p>
+</div>
+
+      <div class="spec-card">
+      <img src="IMG_5778.jpeg" alt="Viande à la Romana"
+       style="width:100%; height:160px; object-fit:cover; 
+              border-radius:4px; margin-bottom:1rem;" />
+   
+        <span class="spec-price">À partir de 22€</span>
+        <h3>Viandes à la Romana</h3>
+        <p>Saltimbocca, osso-buco, escalope milanaise — les grands classiques de la table romaine.</p>
+      </div>
+      <div class="spec-card">
+        <img src="IMG_5780.jpeg" alt="Desserts Traditionnels"
+       style="width:100%; height:160px; object-fit:cover; 
+              border-radius:4px; margin-bottom:1rem;" />
+        <span class="spec-price">À partir de 7€</span>
+        <h3>Desserts traditionnels</h3>
+        <p>Tiramisu, panna cotta, cannoli siciliens — préparés sur place chaque matin.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMBIANCE -->
+  <section class="ambiance">
+    <div class="ambiance-grid">
+      <div class="ambiance-text">
+        <p class="section-label">Notre histoire</p>
+        <h2 class="section-title" style="color: #FAF7F2;">Une trattoria<br>au cœur de Lyon</h2>
+        <p>Fondée en 1987 par la famille Conti, Bella Roma est née d'une nostalgie : recréer à Lyon la chaleur d'une table romaine, où l'on mange lentement, où l'on rit fort, et où le vin coule généreusement.</p>
+        <p>Trois générations plus tard, la recette n'a pas changé. Seuls les produits changent — chaque semaine, selon la saison et l'arrivage d'Italie.</p>
+        <a href="#reservation" class="btn-primary" style="margin-top: 0.5rem;">Vivre l'expérience</a>
+      </div>
+      <div class="ambiance-stats">
+        <div class="stat">
+          <div class="stat-number">37</div>
+          <div class="stat-label">Ans d'histoire</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Générations</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">60</div>
+          <div class="stat-label">Couverts</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Fait maison</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-apercu" id="menu">
+    <p class="section-label">La carte</p>
+    <h2 class="section-title">Menu du moment</h2>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active">Antipasti</button>
+      <button class="tab-btn">Primi</button>
+      <button class="tab-btn">Secondi</button>
+      <button class="tab-btn">Dolci</button>
+    </div>
+
+    <div class="menu-items">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <h4>Bruschetta al Pomodoro</h4>
+          <p>Tomates, basilic, huile d'olive extra vierge</p>
+        </div>
+        <div class="menu-item-price">8€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <h4>Carpaccio di Manzo</h4>
+          <p>Bœuf, roquette, parmesan, citron</p>
+        </div>
+        <div class="menu-item-price">14€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <h4>Burrata e Prosciutto</h4>
+          <p>Burrata crémeuse, jambon de Parme 24 mois</p>
+        </div>
+        <div class="menu-item-price">16€</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <h4>Polpette della Nonna</h4>
+          <p>Boulettes de veau, sauce tomate maison</p>
+        </div>
+        <div class="menu-item-price">12€</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="reservation" id="reservation">
+    <p class="section-label">Votre soirée</p>
+    <h2 class="section-title">Réserver une table</h2>
+    <p>Disponible du mardi au dimanche · Midi et soir</p>
+
+    <div class="resa-form">
+      <input type="text" placeholder="Votre prénom" />
+      <input type="email" placeholder="Email" />
+      <input type="date" />
+      <select>
+        <option value="" disabled selected>Nombre de personnes</option>
+        <option>1 personne</option>
+        <option>2 personnes</option>
+        <option>3–4 personnes</option>
+        <option>5–6 personnes</option>
+        <option>7+ personnes</option>
+      </select>
+    </div>
+    <button class="btn-white">Confirmer la réservation</button>
+  </section>
+
+  <!-- INFOS -->
+  <section class="infos" id="infos">
+    <p class="section-label">Nous trouver</p>
+    <h2 class="section-title">Infos pratiques</h2>
+
+    <div class="infos-grid">
+      <div class="info-block">
+        <h3>Adresse</h3>
+        <p>14 Rue Mercière<br>69002 Lyon<br>France</p>
+      </div>
+      <div class="info-block">
+        <h3>Horaires</h3>
+        <ul>
+          <li>Mar – Ven : 12h–14h30 / 19h–22h30</li>
+          <li>Sam : 12h–15h / 19h–23h</li>
+          <li>Dim : 12h–15h</li>
+          <li>Lundi : Fermé</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>Contact</h3>
+        <p>📞 04 72 00 00 00<br>✉️ contact@bellaroma-lyon.fr<br><br>Réservations conseillées<br>le week-end</p>
+      </div>
+      <div class="info-block">
+        <h3>Accès</h3>
+        <p>Métro : Bellecour (A & D)<br>Bus : Lignes 28, 31, 40<br>Parking : Célestins<br>(5 min à pied)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>Trattoria Bella Roma</strong><br><br>
+    © 2024 · 14 Rue Mercière, Lyon · Tous droits réservés
+  </footer>
+
+  <script>
+    // Tabs menu
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
